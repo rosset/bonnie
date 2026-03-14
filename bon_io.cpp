@@ -159,7 +159,7 @@ int CFileOp::seek(int offset, int whence)
 
   if(rc == OFF_TYPE(-1))
   {
-    sprintf(m_buf, "Error in lseek to chunk %d(" OFF_T_PRINTF ")", offset, real_offset);
+    sprintf(m_buf, "Error in lseek to chunk %d(" OFF_T_PRINTF ")", offset, (long long)real_offset);
     perror(m_buf);
     return rc;
   }

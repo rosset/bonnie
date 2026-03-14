@@ -146,7 +146,7 @@ int BonTimer::print_stat(tests_t test, int test_size)
         }
         else
         {
-          fprintf(m_fp, " %5d", stat);
+          fprintf(m_fp, " %5d", (int)stat);
         }
       }
       else

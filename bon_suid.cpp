@@ -67,9 +67,33 @@ int bon_setugid(CPCCHAR userName, CPCCHAR groupName, bool quiet)
   }
   if(setGroup)
   {
+    if(userName)
+    {
+      if(initgroups(userName, groupId))
+      {
+        fprintf(stderr, "Can't init groups for %s.\n", userName);
+        return 1;
+      }
+    }
+    else
+    {
+      if(setgroups(0, NULL))
+      {
+        fprintf(stderr, "Can't set groups.\n");
+        return 1;
+      }
+    }
     if(setgid(groupId))
     {
       fprintf(stderr, "Can't set gid to %d.\n", int(groupId));
+      return 1;
+    }
+  }
+  else
+  {
+    if(setgroups(0, NULL))
+    {
+      fprintf(stderr, "Can't set groups.\n");
       return 1;
     }
   }

@@ -61,7 +61,7 @@ COpenTest::~COpenTest()
     }
     if(m_number_directories > 1)
     {
-      char buf[6];
+      char buf[11];
       for(i = 0; i < m_number_directories; i++)
       {
         sprintf(buf, "%05d", i);
@@ -370,7 +370,7 @@ int COpenTest::delete_random(BonTimer &timer)
   }
   if(m_number_directories > 1)
   {
-    char buf[6];
+    char buf[11];
     for(i = 0; i < m_number_directories; i++)
     {
       sprintf(buf, "%05d", i);
@@ -412,7 +412,7 @@ int COpenTest::delete_sequential(BonTimer &timer)
   Duration dur;
   for(int i = 0; i < m_number_directories; i++)
   {
-    char buf[6];
+    char buf[11];
     if(m_number_directories != 1)
     {
       sprintf(buf, "%05d", i);
@@ -555,7 +555,7 @@ int COpenTest::stat_sequential(BonTimer &timer)
   Duration dur;
   for(int i = 0; i < m_number_directories; i++)
   {
-    char buf[6];
+    char buf[11];
     if(m_number_directories != 1)
     {
       sprintf(buf, "%05d", i);

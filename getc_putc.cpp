@@ -184,7 +184,7 @@ int main(int argc, char *argv[])
     fprintf(stderr, "Can't get results from child.\n");
     return 1;
   }
-  fclose(child);
+  pclose(child);
 
   FILE *fp = fdopen(FILE_FD, "w+");
   if(!fp)
