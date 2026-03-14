@@ -161,7 +161,7 @@ static bool already_printed_error;
 
 extern "C"
 {
-  void ctrl_c_handler(int sig, siginfo_t *siginf, void *unused)
+  void ctrl_c_handler([[maybe_unused]] int sig, siginfo_t *siginf, [[maybe_unused]] void *unused)
   {
     if(siginf->si_signo == SIGXCPU)
       fprintf(stderr, "Exceeded CPU usage.\n");

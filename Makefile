@@ -5,17 +5,18 @@ all: $(EXE) $(EXES)
 
 SCRIPTS=bon_csv2txt
 
-prefix=/home/etbe/debian/bonnie++/debian/bonnie++/usr
+prefix=/usr/local
 eprefix=${prefix}
 #MORE_WARNINGS=-Weffc++
-WFLAGS=-Wall -W -Wshadow -Wpointer-arith -Wwrite-strings -pedantic -ffor-scope -Wcast-align -Wsign-compare -Wpointer-arith -Wwrite-strings -Wformat-security -Wswitch-enum -Winit-self $(MORE_WARNINGS)
+WFLAGS=-Wall -W -Wshadow -Wpointer-arith -Wwrite-strings -pedantic  -Wcast-align -Wsign-compare -Wpointer-arith -Wwrite-strings -Wformat-security -Wswitch-enum -Winit-self $(MORE_WARNINGS)
 CFLAGS=-O2  -DNDEBUG $(WFLAGS) $(MORECFLAGS)
 CXX=g++ $(CFLAGS)
 LINK=g++
-THREAD_LFLAGS=-pthread
+THREAD_LFLAGS=-lpthread
 
 INSTALL=/usr/bin/install -c
 INSTALL_PROGRAM=${INSTALL}
+DESTDIR=
 
 BONSRC=bonnie++.cpp bon_io.cpp bon_file.cpp bon_time.cpp semaphore.cpp \
  sync.cpp thread.cpp bon_suid.cpp duration.cpp rand.o util.o
@@ -34,33 +35,33 @@ GETCHSRC=getc_putc_helper.cpp duration.cpp
 GETCHOBJS=$(GETCHSRC:.cpp=.o)
 
 bonnie++: $(BONOBJS)
-	$(LINK) -o bonnie++ $(BONOBJS) $(THREAD_LFLAGS)
+	$(LINK) $(LDFLAGS) -o bonnie++ $(BONOBJS) $(THREAD_LFLAGS)
 
 zcav: $(ZCAVOBJS)
-	$(LINK) -o zcav $(ZCAVOBJS) $(THREAD_LFLAGS)
+	$(LINK) $(LDFLAGS) -o zcav $(ZCAVOBJS) $(THREAD_LFLAGS)
 
 getc_putc: $(GETCOBJS) getc_putc_helper
-	$(LINK) -o getc_putc $(GETCOBJS) $(THREAD_LFLAGS)
+	$(LINK) $(LDFLAGS) -o getc_putc $(GETCOBJS) $(THREAD_LFLAGS)
 
 getc_putc_helper: $(GETCHOBJS)
-	$(CXX) -o getc_putc_helper $(GETCHOBJS)
+	$(CXX) $(LDFLAGS) -o getc_putc_helper $(GETCHOBJS)
 
 bon_csv2html: bon_csv2html.o
-	$(LINK) bon_csv2html.o -o bon_csv2html
+	$(LINK) $(LDFLAGS) bon_csv2html.o -o bon_csv2html
 
 generate_randfile: generate_randfile.o
-	$(LINK) generate_randfile.o -o generate_randfile
+	$(LINK) $(LDFLAGS) generate_randfile.o -o generate_randfile
 
 install-bin: $(EXE) $(EXES)
-	mkdir -p $(eprefix)/bin $(eprefix)/sbin
-	${INSTALL} -s $(EXES) $(eprefix)/sbin
-	${INSTALL} -s $(EXE) $(eprefix)/bin
-	${INSTALL} $(SCRIPTS) $(eprefix)/bin
+	mkdir -p $(DESTDIR)$(eprefix)/bin $(DESTDIR)$(eprefix)/sbin
+	${INSTALL} -s $(EXES) $(DESTDIR)$(eprefix)/bin
+	${INSTALL} -s $(EXE) $(DESTDIR)$(eprefix)/bin
+	${INSTALL} $(SCRIPTS) $(DESTDIR)$(eprefix)/bin
 
 install: install-bin
-	mkdir -p /home/etbe/debian/bonnie++/debian/bonnie++/usr/share/man/man1 /home/etbe/debian/bonnie++/debian/bonnie++/usr/share/man/man8
-	${INSTALL} -m 644 $(MAN1) /home/etbe/debian/bonnie++/debian/bonnie++/usr/share/man/man1
-	${INSTALL} -m 644 $(MAN8) /home/etbe/debian/bonnie++/debian/bonnie++/usr/share/man/man8
+	mkdir -p $(DESTDIR)${prefix}/share/man/man1 $(DESTDIR)${prefix}/share/man/man8
+	${INSTALL} -m 644 $(MAN1) $(DESTDIR)${prefix}/share/man/man1
+	${INSTALL} -m 644 $(MAN8) $(DESTDIR)${prefix}/share/man/man8
 
 %.o: %.cpp
 	$(CXX) -c $<
