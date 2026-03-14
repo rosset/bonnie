@@ -16,7 +16,7 @@ int main(int argc, char **argv)
   {
     usage();
   }
-  unsigned int seed = getpid() ^ time(NULL);
+  unsigned int seed = getpid() ^ time(nullptr);
   FILE *fp = stdout;
   int int_c;
   while(-1 != (int_c = getopt(argc, argv, "s:f:")) )
@@ -33,7 +33,7 @@ int main(int argc, char **argv)
       break;
       case 'f':
         fp = fopen(optarg, "w");
-        if(fp == NULL)
+        if(fp == nullptr)
           usage();
       break;
     }

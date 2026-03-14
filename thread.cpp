@@ -11,13 +11,13 @@ Thread::Thread()
  : m_read(-1)
  , m_write(-1)
  , m_threadNum(-1)
- , m_thread_info(NULL)
+ , m_thread_info(nullptr)
  , m_parentRead(-1)
  , m_parentWrite(-1)
  , m_childRead(-1)
  , m_childWrite(-1)
  , m_numThreads(0)
- , m_retVal(NULL)
+ , m_retVal(nullptr)
 {
 }
 
@@ -25,7 +25,7 @@ Thread::Thread(int threadNum, const Thread *parent)
  : m_read(parent->m_childRead)
  , m_write(parent->m_childWrite)
  , m_threadNum(threadNum)
- , m_thread_info(NULL)
+ , m_thread_info(nullptr)
  , m_parentRead(-1)
  , m_parentWrite(-1)
  , m_childRead(-1)
@@ -41,7 +41,7 @@ Thread::~Thread()
   {
     for(int i = 0; i < m_numThreads; i++)
     {
-      pthread_join(m_thread_info[i], NULL);
+      pthread_join(m_thread_info[i], nullptr);
     }
     delete m_thread_info;
     close(m_parentRead);
@@ -62,7 +62,7 @@ PVOID thread_func(PVOID param)
   thread->setRetVal(thread->action(td->param));
   delete thread;
   delete td;
-  return NULL;
+  return nullptr;
 }
 
 void Thread::go(PVOID param, int num)

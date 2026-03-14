@@ -10,7 +10,7 @@
 using namespace std;
 typedef vector<PCCHAR> STR_VEC;
 
-vector<STR_VEC> data;
+vector<STR_VEC> csv_data;
 typedef PCCHAR * PPCCHAR;
 PPCCHAR * props;
 
@@ -23,8 +23,8 @@ void read_in(CPCCHAR buf);
 // print line in the specified line from columns start..end as a line of a
 // HTML table
 void print_a_line(int num, int start, int end);
-// print a single item of data
-void print_item(int num, int item, CPCCHAR extra = NULL);
+// print a single item of csv_data
+void print_item(int num, int item, CPCCHAR extra = nullptr);
 // Print the end of the HTML file
 void footer();
 // Calculate the colors for backgrounds
@@ -73,7 +73,7 @@ int main(int argc, char **argv)
 
   char buf[1024];
 
-  FILE *fp = NULL;
+  FILE *fp = nullptr;
   if(argc > 1)
   {
     fp = fopen(argv[1], "r");
@@ -87,12 +87,12 @@ int main(int argc, char **argv)
     read_in(buf);
   }
 
-  props = new PPCCHAR[data.size()];
-  for(i = 0; i < data.size(); i++)
+  props = new PPCCHAR[csv_data.size()];
+  for(i = 0; i < csv_data.size(); i++)
   {
     props[i] = new PCCHAR[MAX_ITEMS];
-    props[i][0] = NULL;
-    props[i][1] = NULL;
+    props[i][0] = nullptr;
+    props[i][1] = nullptr;
     props[i][COL_NAME] = "bgcolor=\"#FFFFFF\" class=\"rowheader\"><font size=+1";
     int j;
     for(j = COL_CONCURRENCY; j < MAX_ITEMS; j++)
@@ -103,13 +103,13 @@ int main(int argc, char **argv)
       }
       else
       {
-        props[i][j] = NULL;
+        props[i][j] = nullptr;
       }
     }
   }
   calc_vals();
   int mid_width = header();
-  for(i = 0; i < data.size(); i++)
+  for(i = 0; i < csv_data.size(); i++)
   {
 // First print the average speed line
     printf("<tr>");
@@ -171,23 +171,23 @@ int compar(const void *a, const void *b)
 
 void calc_vals()
 {
-  ITEM *arr = new ITEM[data.size()];
+  ITEM *arr = new ITEM[csv_data.size()];
   for(unsigned int column_ind = 0; column_ind < MAX_ITEMS; column_ind++)
   {
     switch(vals[column_ind])
     {
     case eNoCols:
     {
-      for(unsigned int row_ind = 0; row_ind < data.size(); row_ind++)
+      for(unsigned int row_ind = 0; row_ind < csv_data.size(); row_ind++)
       {
         if(column_ind == COL_CONCURRENCY)
         {
-          if(data[row_ind][column_ind] && strcmp("1", data[row_ind][column_ind]))
+          if(csv_data[row_ind][column_ind] && strcmp("1", csv_data[row_ind][column_ind]))
             col_used[column_ind] = true;
         }
         else
         {
-          if(data[row_ind][column_ind] && strlen(data[row_ind][column_ind]))
+          if(csv_data[row_ind][column_ind] && strlen(csv_data[row_ind][column_ind]))
             col_used[column_ind] = true;
         }
       }
@@ -195,22 +195,22 @@ void calc_vals()
     break;
     case eCPU:
     {
-      for(unsigned int row_ind = 0; row_ind < data.size(); row_ind++)
+      for(unsigned int row_ind = 0; row_ind < csv_data.size(); row_ind++)
       {
         double work, cpu;
         arr[row_ind].val = 0.0;
-        if(data[row_ind].size() > column_ind
-         && sscanf(data[row_ind][column_ind - 1], "%lf", &work) == 1
-         && sscanf(data[row_ind][column_ind], "%lf", &cpu) == 1)
+        if(csv_data[row_ind].size() > column_ind
+         && sscanf(csv_data[row_ind][column_ind - 1], "%lf", &work) == 1
+         && sscanf(csv_data[row_ind][column_ind], "%lf", &cpu) == 1)
         {
           arr[row_ind].val = cpu / work;
         }
         arr[row_ind].pos = row_ind;
       }
-      qsort(arr, data.size(), sizeof(ITEM), compar);
+      qsort(arr, csv_data.size(), sizeof(ITEM), compar);
       int col_count = -1;
       double min_col = -1.0, max_col = -1.0;
-      for(unsigned int sort_ind = 0; sort_ind < data.size(); sort_ind++)
+      for(unsigned int sort_ind = 0; sort_ind < csv_data.size(); sort_ind++)
       {
         // if item is different from previous or if the first row
         // (sort_ind == 0) then increment col count
@@ -228,7 +228,7 @@ void calc_vals()
         }
         arr[sort_ind].col_ind = col_count;
       }
-      // if more than 1 line has data then calculate colors
+      // if more than 1 line has csv_data then calculate colors
       if(col_count > 0)
       {
         double divisor = max_col / min_col;
@@ -239,7 +239,7 @@ void calc_vals()
           min_col /= mult;
         }
         double range_col = max_col - min_col;
-        for(unsigned int sort_ind = 0; sort_ind < data.size(); sort_ind++)
+        for(unsigned int sort_ind = 0; sort_ind < csv_data.size(); sort_ind++)
         {
           if(arr[sort_ind].col_ind > -1)
           {
@@ -250,7 +250,7 @@ void calc_vals()
       }
       else
       {
-        for(unsigned int sort_ind = 0; sort_ind < data.size(); sort_ind++)
+        for(unsigned int sort_ind = 0; sort_ind < csv_data.size(); sort_ind++)
         {
           if(vals[column_ind] == eLatency)
           {
@@ -263,25 +263,25 @@ void calc_vals()
     case eSpeed:
     case eLatency:
     {
-      for(unsigned int row_ind = 0; row_ind < data.size(); row_ind++)
+      for(unsigned int row_ind = 0; row_ind < csv_data.size(); row_ind++)
       {
         arr[row_ind].val = 0.0;
-        if(data[row_ind].size() <= column_ind
-         || sscanf(data[row_ind][column_ind], "%lf", &arr[row_ind].val) == 0)
+        if(csv_data[row_ind].size() <= column_ind
+         || sscanf(csv_data[row_ind][column_ind], "%lf", &arr[row_ind].val) == 0)
           arr[row_ind].val = 0.0;
         if(vals[column_ind] == eLatency && arr[row_ind].val != 0.0)
         {
-          if(strstr(data[row_ind][column_ind], "ms"))
+          if(strstr(csv_data[row_ind][column_ind], "ms"))
             arr[row_ind].val *= 1000.0;
-          else if(!strstr(data[row_ind][column_ind], "us"))
+          else if(!strstr(csv_data[row_ind][column_ind], "us"))
             arr[row_ind].val *= 1000000.0; // is !us && !ms then secs!
         }
         arr[row_ind].pos = row_ind;
       }
-      qsort(arr, data.size(), sizeof(ITEM), compar);
+      qsort(arr, csv_data.size(), sizeof(ITEM), compar);
       int col_count = -1;
       double min_col = -1.0, max_col = -1.0;
-      for(unsigned int sort_ind = 0; sort_ind < data.size(); sort_ind++)
+      for(unsigned int sort_ind = 0; sort_ind < csv_data.size(); sort_ind++)
       {
         // if item is different from previous or if the first row
         // (sort_ind == 0) then increment col count
@@ -299,7 +299,7 @@ void calc_vals()
         }
         arr[sort_ind].col_ind = col_count;
       }
-      // if more than 1 line has data then calculate colors
+      // if more than 1 line has csv_data then calculate colors
       if(col_count > 0)
       {
         double divisor = max_col / min_col;
@@ -310,7 +310,7 @@ void calc_vals()
           min_col /= mult;
         }
         double range_col = max_col - min_col;
-        for(unsigned int sort_ind = 0; sort_ind < data.size(); sort_ind++)
+        for(unsigned int sort_ind = 0; sort_ind < csv_data.size(); sort_ind++)
         {
           if(arr[sort_ind].col_ind > -1)
           {
@@ -332,7 +332,7 @@ void calc_vals()
       }
       else
       {
-        for(unsigned int sort_ind = 0; sort_ind < data.size(); sort_ind++)
+        for(unsigned int sort_ind = 0; sort_ind < csv_data.size(); sort_ind++)
         {
           if(vals[column_ind] == eLatency)
           {
@@ -481,16 +481,16 @@ void read_in(CPCCHAR buf)
     free((void *)arr[0]);
     return;
   }
-  data.push_back(arr);
+  csv_data.push_back(arr);
 }
 
 void print_item(int num, int item, CPCCHAR extra)
 {
   PCCHAR line_data;
   char buf[1024];
-  if(int(data[num].size()) > item)
+  if(int(csv_data[num].size()) > item)
   {
-    line_data = data[num][item];
+    line_data = csv_data[num][item];
     switch(item)
     {
     case COL_PUT_BLOCK:

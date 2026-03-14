@@ -154,12 +154,12 @@ int MultiZcav::runit()
     usage();
   for(i = 0; i < num_threads; i++)
   {
-    if((*m_readers)[i]->Open(NULL, m_block_size, m_fileNames[i], m_logNames[i], m_chunk_size, m_do_write))
+    if((*m_readers)[i]->Open(nullptr, m_block_size, m_fileNames[i], m_logNames[i], m_chunk_size, m_do_write))
     {
       return 1;
     }
   }
-  go(NULL, num_threads);
+  go(nullptr, num_threads);
   int res = 0;
   while(num_threads)
   {
@@ -180,7 +180,7 @@ int main(int argc, char *argv[])
   if(argc < 2)
     usage();
 
-  char *userName = NULL, *groupName = NULL;
+  char *userName = nullptr, *groupName = nullptr;
   int c;
   int do_write = 0;
   const char *log = "-";

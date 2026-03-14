@@ -203,7 +203,7 @@ BonTimer::PrintHeader(FILE *fp)
   fprintf(fp, ",num_files,max_size,min_size,num_dirs,file_chunk_size,seq_create,seq_create_cpu,seq_stat,seq_stat_cpu,seq_del,seq_del_cpu,ran_create,ran_create_cpu,ran_stat,ran_stat_cpu,ran_del,ran_del_cpu");
   fprintf(fp, ",putc_latency,put_block_latency,rewrite_latency,getc_latency,get_block_latency,seeks_latency,seq_create_latency,seq_stat_latency,seq_del_latency,ran_create_latency,ran_stat_latency,ran_del_latency");
   fprintf(fp, "\n");
-  fflush(NULL);
+  fflush(nullptr);
 }
 
 void print_size(char *buf, unsigned int size, CPCCHAR units)
@@ -478,7 +478,7 @@ BonTimer::DoReportFile(int directory_size
       print_latency(tests_t(i));
   }
   fprintf(m_fp, "\n");
-  fflush(NULL);
+  fflush(nullptr);
   return 0;
 }
 

@@ -45,7 +45,7 @@ double Duration_Base::stop()
 bool Duration::getTime(double *tv)
 {
   TIMEVAL_TYPE t;
-  if (gettimeofday(&t, static_cast<struct timezone *>(NULL)) == -1)
+  if (gettimeofday(&t, static_cast<struct timezone *>(nullptr)) == -1)
     return true;
   *tv = TIMEVAL_TO_DOUBLE(t);
   return false;

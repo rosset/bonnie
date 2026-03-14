@@ -37,21 +37,21 @@ int main(int argc, char *argv[])
     fprintf(stderr, "Can't seek.\n");
     return 1;
   }
-  fflush(NULL);
+  fflush(nullptr);
   TEST_FUNC_WRITE("putc(c, fp) no thread", if(putc(c, fp) == EOF), res[0]);
   if(fseek(fp, 0, SEEK_SET) != 0)
   {
     fprintf(stderr, "Can't seek.\n");
     return 1;
   }
-  fflush(NULL);
-  TEST_FUNC_READ("getc() no thread", if( (c = getc(fp)) == EOF), res[1]);
+  fflush(nullptr);
+  TEST_FUNC_READ("getc() no thread", c = (char)getc(fp); if(c == (char)EOF), res[1]);
   if(fseek(fp, 0, SEEK_SET) != 0)
   {
     fprintf(stderr, "Can't seek.\n");
     return 1;
   }
-  fflush(NULL);
+  fflush(nullptr);
 
   if(write(1, res, sizeof(res)) != sizeof(res))
   {

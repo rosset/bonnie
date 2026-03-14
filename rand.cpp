@@ -38,7 +38,7 @@ bool Rand::seedFile(CPCCHAR name)
 void Rand::seedNum(UINT num)
 {
   delete(m_arr);
-  m_arr = NULL;
+  m_arr = nullptr;
   m_size = 0;
   srand(num);
   m_init = num;

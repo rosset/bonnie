@@ -10,7 +10,7 @@ using namespace std;
 class Rand
 {
 public:
-  Rand() : m_arr(NULL) , m_size(0) , m_ind(0) { }
+  Rand() : m_arr(nullptr) , m_size(0) , m_ind(0) { }
 
   bool seedFile(CPCCHAR name);
 

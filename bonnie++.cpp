@@ -129,8 +129,8 @@ CGlobalItems::CGlobalItems(bool *exitFlag)
 #endif
  , timer()
  , ram(0)
- , syn(NULL)
- , name(NULL)
+ , syn(nullptr)
+ , name(nullptr)
  , bufSync(false)
  , io_chunk_bits(DefaultChunkBits)
  , file_chunk_bits(DefaultChunkBits)
@@ -139,8 +139,8 @@ CGlobalItems::CGlobalItems(bool *exitFlag)
  , doExit(exitFlag)
  , m_io_chunk_size(DefaultChunkSize)
  , m_file_chunk_size(DefaultChunkSize)
- , m_buf(NULL)
- , m_buf_pa(NULL)
+ , m_buf(nullptr)
+ , m_buf_pa(nullptr)
 {
   pa_new(max(m_io_chunk_size, m_file_chunk_size), m_buf, m_buf_pa);
   SetName(".");
@@ -180,8 +180,8 @@ int main(int argc, char *argv[])
   int    num_bonnie_procs = 0;
   int    num_directories = 1;
   int    test_count = -1;
-  const char * machine = NULL;
-  char *userName = NULL, *groupName = NULL;
+  const char * machine = nullptr;
+  char *userName = nullptr, *groupName = nullptr;
   CGlobalItems globals(&exitNow);
   bool setSize = false;
 
@@ -191,15 +191,15 @@ int main(int argc, char *argv[])
   struct sigaction sa;
   sa.sa_sigaction = &ctrl_c_handler;
   sa.sa_flags = SA_RESETHAND | SA_SIGINFO;
-  if(sigaction(SIGINT, &sa, NULL)
-   || sigaction(SIGXCPU, &sa, NULL)
-   || sigaction(SIGXFSZ, &sa, NULL))
+  if(sigaction(SIGINT, &sa, nullptr)
+   || sigaction(SIGXCPU, &sa, nullptr)
+   || sigaction(SIGXFSZ, &sa, nullptr))
   {
     printf("Can't handle SIGINT.\n");
     return 1;
   }
   sa.sa_handler = SIG_IGN;
-  if(sigaction(SIGHUP, &sa, NULL))
+  if(sigaction(SIGHUP, &sa, nullptr))
   {
     printf("Can't handle SIGHUP.\n");
     return 1;
@@ -216,7 +216,7 @@ int main(int argc, char *argv[])
 
   pid_t myPid = 0;
   myPid = getpid();
-  globals.timer.random_source.seedNum(myPid ^ time(NULL));
+  globals.timer.random_source.seedNum(myPid ^ time(nullptr));
   int concurrency = 1;
 
   int int_c;
@@ -259,19 +259,19 @@ int main(int argc, char *argv[])
         char *sbuf = _strdup(optarg);
         char *size = strtok(sbuf, ":");
         directory_size = size_from_str(size, "m");
-        size = strtok(NULL, ":");
+        size = strtok(nullptr, ":");
         if(size)
         {
           directory_max_size = size_from_str(size, "kmg");
-          size = strtok(NULL, ":");
+          size = strtok(nullptr, ":");
           if(size)
           {
             directory_min_size = size_from_str(size, "kmg");
-            size = strtok(NULL, ":");
+            size = strtok(nullptr, ":");
             if(size)
             {
               num_directories = size_from_str(size, "k");
-              size = strtok(NULL, "");
+              size = strtok(nullptr, "");
               if(size)
               {
                 int tmp = size_from_str(size, "kmg");
@@ -303,19 +303,19 @@ int main(int argc, char *argv[])
 #else
         file_size = size_from_str(size, "g");
 #endif
-        char * chunk_size = strtok(NULL, ":");
+        char * chunk_size = strtok(nullptr, ":");
         if(chunk_size)
         {
           char *seeks, *seek_procs;
-          seeks = strtok(NULL, ":");
+          seeks = strtok(nullptr, ":");
           globals.set_io_chunk_size(size_from_str(chunk_size, "k"));
           if(seeks)
           {
-            seek_procs = strtok(NULL, "");
+            seek_procs = strtok(nullptr, "");
             globals.file_seeks = size_from_str(seeks, "k");
             if(seek_procs)
             {
-              globals.file_seek_procs = size_from_str(seek_procs, NULL);
+              globals.file_seek_procs = size_from_str(seek_procs, nullptr);
             }
           }
         }
@@ -410,7 +410,7 @@ int main(int argc, char *argv[])
   globals.byte_io_size = min(file_size, globals.byte_io_size);
   globals.byte_io_size = max(0, globals.byte_io_size);
 
-  if(machine == NULL)
+  if(machine == nullptr)
   {
     struct utsname utsBuf;
     if(uname(&utsBuf) != -1)
@@ -579,7 +579,7 @@ TestFileOps(int file_size, CGlobalItems &globals)
         if(exitNow)
           return eCtrl_C;
       }
-      fflush(NULL);
+      fflush(nullptr);
       /*
        * note that we always close the file before measuring time, in an
        *  effort to force as much of the I/O out as we can

@@ -5,7 +5,7 @@
 
 #define TEST_FUNC(XACTION, XNAME, XCODE, XRES) \
   if(!quiet) fprintf(stderr, "done\n%s with %s...", XACTION, XNAME); \
-  fflush(NULL); \
+  fflush(nullptr); \
   dur.reset(); \
   dur.start(); \
   for(i = 0; i < size; i++) \
@@ -15,7 +15,7 @@
       fprintf(stderr, "Can't %s!\n", XNAME); \
       return 1; \
     } \
-    c++; \
+    c = (char)(c + 1); \
   } \
   XRES = dur.stop();
 

@@ -26,7 +26,7 @@ const int DEFAULT_CHUNK_SIZE = 1;
 class ZcavRead
 {
 public:
-  ZcavRead(){ m_name = NULL; }
+  ZcavRead(){ m_name = nullptr; }
   ~ZcavRead();
 
   int Open(bool *finished, int block_size, const char *file, const char *log

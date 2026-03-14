@@ -41,8 +41,8 @@ int main(int argc, char *argv[])
   int file_size = 512 << 10;
   PCCHAR dir = ".";
   bool quiet = false;
-  char *userName = NULL, *groupName = NULL;
-  PCCHAR machine = NULL;
+  char *userName = nullptr, *groupName = nullptr;
+  PCCHAR machine = nullptr;
 
   int int_c;
   while(-1 != (int_c = getopt(argc, argv, "d:s:u:g:m:q")) )
@@ -103,7 +103,7 @@ int main(int argc, char *argv[])
     usage();
   }
 
-  if(machine == NULL)
+  if(machine == nullptr)
   {
     struct utsname utsBuf;
     if(uname(&utsBuf) != -1)
@@ -134,7 +134,7 @@ int main(int argc, char *argv[])
 
   if(!quiet)
     printf("Extending file...");
-  fflush(NULL);
+  fflush(nullptr);
   char buf[1 << 20];
 
   int size = 0, wrote;
@@ -197,7 +197,7 @@ int main(int argc, char *argv[])
     fprintf(stderr, "Can't seek.\n");
     return 1;
   }
-  fflush(NULL);
+  fflush(nullptr);
   size = file_size;
   TEST_FUNC_WRITE("putc(c, fp)", if(putc(c, fp) == EOF), res[Putc]);
   if(fseek(fp, 0, SEEK_SET) != 0)
@@ -205,14 +205,14 @@ int main(int argc, char *argv[])
     fprintf(stderr, "Can't seek.\n");
     return 1;
   }
-  fflush(NULL);
-  TEST_FUNC_READ("getc()", if( (c = getc(fp)) == EOF), res[Getc]);
+  fflush(nullptr);
+  TEST_FUNC_READ("getc()", c = (char)getc(fp); if(c == (char)EOF), res[Getc]);
   if(fseek(fp, 0, SEEK_SET) != 0)
   {
     fprintf(stderr, "Can't seek.\n");
     return 1;
   }
-  fflush(NULL);
+  fflush(nullptr);
   size = file_size;
   TEST_FUNC_WRITE("putc_unlocked(c, fp)", if(putc_unlocked(c, fp) == EOF), res[PutcUnlocked]);
   if(fseek(fp, 0, SEEK_SET) != 0)
@@ -220,8 +220,8 @@ int main(int argc, char *argv[])
     fprintf(stderr, "Can't seek.\n");
     return 1;
   }
-  fflush(NULL);
-  TEST_FUNC_READ("getc_unlocked()", if( (c = getc_unlocked(fp)) == EOF), res[GetcUnlocked]);
+  fflush(nullptr);
+  TEST_FUNC_READ("getc_unlocked()", c = (char)getc_unlocked(fp); if(c == (char)EOF), res[GetcUnlocked]);
 
   if(!quiet)
     printf("done\n");

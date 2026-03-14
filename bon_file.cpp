@@ -18,12 +18,12 @@ COpenTest::COpenTest(int chunk_size, bool use_sync, bool *doExit)
  , m_max(0)
  , m_min(0)
  , m_size_range(0)
- , m_dirname(NULL)
- , m_file_name_buf(NULL)
- , m_file_names(NULL)
+ , m_dirname(nullptr)
+ , m_file_name_buf(nullptr)
+ , m_file_names(nullptr)
  , m_sync(use_sync)
- , m_directoryHandles(NULL)
- , m_dirIndex(NULL)
+ , m_directoryHandles(nullptr)
+ , m_dirIndex(nullptr)
  , m_buf(new char[m_chunk_size])
  , m_exit(doExit)
  , m_sync_dir(true)
@@ -110,7 +110,7 @@ void COpenTest::make_names(Rand &r, bool do_random)
     if(*m_exit)
     {
       delete m_file_names;
-      m_file_names = NULL;
+      m_file_names = nullptr;
       return;
     }
     char rand_buf[RandExtraLen + 1];
@@ -398,7 +398,7 @@ int COpenTest::delete_random(BonTimer &timer)
     return -1;
   }
   delete m_dirname;
-  m_dirname = NULL;
+  m_dirname = nullptr;
   sync();
   timer.stop_and_record(DelRand);
   timer.add_latency(DelRand, dur.getMax());
@@ -439,7 +439,7 @@ int COpenTest::delete_sequential(BonTimer &timer)
     {
       dur.start();
       file_ent = readdir(d);
-      if(file_ent == NULL)
+      if(file_ent == nullptr)
         break;
       if(file_ent->d_name[0] != '.')
       {
@@ -482,7 +482,7 @@ int COpenTest::delete_sequential(BonTimer &timer)
     return -1;
   }
   delete m_dirname;
-  m_dirname = NULL;
+  m_dirname = nullptr;
   if(count != m_number)
   {
     fprintf(stderr, "Expected %d files but only got %d\n", m_number, count);
@@ -581,7 +581,7 @@ int COpenTest::stat_sequential(BonTimer &timer)
     {
       dur.start();
       file_ent = readdir(d);
-      if(file_ent == NULL)
+      if(file_ent == nullptr)
         break;
       if(*m_exit)
       {

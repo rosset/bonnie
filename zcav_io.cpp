@@ -42,7 +42,7 @@ int ZcavRead::Open(bool *finished, int block_size, const char *file
   {
     m_logFile = true;
     m_log = fopen(log, "w");
-    if(m_log == NULL)
+    if(m_log == nullptr)
     {
       fprintf(stderr, "Can't open %s\n", log);
       close(m_fd);
@@ -140,7 +140,7 @@ int ZcavRead::Read(int max_loops, int max_size, int writeCom, int skip_rate, int
       }
     } // end loop for reading blocks
 
-    time_t now = time(NULL);
+    time_t now = time(nullptr);
     struct tm *cur_time = localtime(&now);
     fprintf(stderr, "# Finished loop %d, on device %s at %d:%02d:%02d\n"
           , loops + 1, m_name, cur_time->tm_hour, cur_time->tm_min

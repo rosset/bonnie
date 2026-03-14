@@ -17,9 +17,9 @@ int Sync::decrement_and_wait(int nr_sem)
     return Semaphore::decrement_and_wait(nr_sem);
   case ePrompt:
     printf("\n%d:\n", nr_sem);
-    fflush(NULL);
+    fflush(nullptr);
     char buf[16];
-    if (fgets(buf, sizeof(buf) - 1, stdin) == NULL) { /* ignore */ }
+    if (fgets(buf, sizeof(buf) - 1, stdin) == nullptr) { /* ignore */ }
     break;
   case eNone:
   break;

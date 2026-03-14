@@ -77,7 +77,7 @@ int bon_setugid(CPCCHAR userName, CPCCHAR groupName, bool quiet)
     }
     else
     {
-      if(setgroups(0, NULL))
+      if(setgroups(0, nullptr))
       {
         fprintf(stderr, "Can't set groups.\n");
         return 1;
@@ -91,7 +91,7 @@ int bon_setugid(CPCCHAR userName, CPCCHAR groupName, bool quiet)
   }
   else
   {
-    if(setgroups(0, NULL))
+    if(setgroups(0, nullptr))
     {
       fprintf(stderr, "Can't set groups.\n");
       return 1;

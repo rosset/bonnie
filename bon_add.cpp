@@ -8,7 +8,7 @@
 #define MAX_ITEMS 45
 typedef vector<PCCHAR> STR_VEC;
 
-vector<STR_VEC> data;
+vector<STR_VEC> csv_data;
 typedef PCCHAR * PPCCHAR;
 PPCCHAR * props;
 
@@ -33,7 +33,7 @@ int main(int argc, char **argv)
 {
   char buf[1024];
 
-  FILE *fp = NULL;
+  FILE *fp = nullptr;
   if(argc > 1)
   {
     fp = fopen(argv[1], "r");
@@ -47,25 +47,25 @@ int main(int argc, char **argv)
     read_in(buf);
   }
 
-  printf("%s", data[0][0]);
+  printf("%s", csv_data[0][0]);
   int i;
   for(i = 1; i < MAX_ITEMS; i++)
   {
     switch(vals[i])
     {
     case 0:
-      printf(",%s", data[0][i]);
+      printf(",%s", csv_data[0][i]);
     break;
     case 1:
     case 2:
       {
         int sum = 0, tmp = 0;
-        for(int j = 0; j < data.size(); j++)
+        for(int j = 0; j < csv_data.size(); j++)
         {
-          if(sscanf(data[j][i], "%d", &tmp) != 1)
+          if(sscanf(csv_data[j][i], "%d", &tmp) != 1)
           {
             sum = 0;
-            j = data.size();
+            j = csv_data.size();
           }
           sum += tmp;
         }
@@ -79,17 +79,17 @@ int main(int argc, char **argv)
       {
         double max = 0.0;
         int tmp = 0;
-        for(int j = 0; j < data.size(); j++)
+        for(int j = 0; j < csv_data.size(); j++)
         {
-          if(sscanf(data[j][i], "%d", &tmp) != 1)
+          if(sscanf(csv_data[j][i], "%d", &tmp) != 1)
           {
             max = 0.0;
-            j = data.size();
+            j = csv_data.size();
           }
           double dtmp = double(tmp);
-          if(strstr(data[j][i], "ms"))
+          if(strstr(csv_data[j][i], "ms"))
             dtmp *= 1000.0;
-          else if(!strstr(data[j][i], "us"))
+          else if(!strstr(csv_data[j][i], "us"))
             dtmp *= 1000000.0;
           if(dtmp > max)
             max = dtmp;
@@ -134,6 +134,6 @@ void read_in(CPCCHAR buf)
     return;
   }
 
-  data.push_back(arr);
+  csv_data.push_back(arr);
 }
 

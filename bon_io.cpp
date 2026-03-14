@@ -113,7 +113,7 @@ int CFileOp::seek_test(Rand &r, bool quiet, int Seeks, int SeekProcCount, Sync &
     seek_tickets[next] = END_SEEK_PROCESS;
   if(reopen(false))
     return 1;
-  go(NULL, SeekProcCount);
+  go(nullptr, SeekProcCount);
 
   sleep(3);
   if(s.decrement_and_wait(Lseek))
@@ -250,7 +250,7 @@ CFileOp::CFileOp(BonTimer &timer, int file_size, int chunk_bits, bool use_sync
  , m_file_size(file_size)
  , m_fd(-1)
  , m_isopen(false)
- , m_name(NULL)
+ , m_name(nullptr)
  , m_sync(use_sync)
 #ifdef O_DIRECT
  , m_use_direct_io(use_direct_io)
